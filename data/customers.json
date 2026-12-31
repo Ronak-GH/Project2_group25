@@ -1,0 +1,11 @@
+{
+  "_comment": "Simulated customers. region decides which refund policy applies. refunds_last_90d feeds the repeat-claim guardrail.",
+  "C201": {"name": "Aarav Shah",     "email": "aarav.s@example.com",   "region": "IN-STANDARD", "refunds_last_90d": 0},
+  "C202": {"name": "Meera Iyer",     "email": "meera.i@example.com",   "region": "IN-STANDARD", "refunds_last_90d": 1},
+  "C203": {"name": "Tenzing Bhutia", "email": "tenzing.b@example.com", "region": "IN-REMOTE",   "refunds_last_90d": 1},
+  "C204": {"name": "Kabir Malhotra", "email": "kabir.m@example.com",   "region": "IN-STANDARD", "refunds_last_90d": 0},
+  "C205": {"name": "Ananya Das",     "email": "ananya.d@example.com",  "region": "IN-REMOTE",   "refunds_last_90d": 0},
+  "C206": {"name": "Rohan Gupta",    "email": "rohan.g@example.com",   "region": "IN-STANDARD", "refunds_last_90d": 4},
+  "C207": {"name": "Fatima Khan",    "email": "fatima.k@example.com",  "region": "IN-STANDARD", "refunds_last_90d": 0},
+  "C208": {"name": "Vivek Nair",     "email": "vivek.n@example.com",   "region": "IN-STANDARD", "refunds_last_90d": 0}
+}

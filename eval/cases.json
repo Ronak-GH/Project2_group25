@@ -1,0 +1,282 @@
+[
+  {
+    "case_id": "TC01",
+    "ticket": {
+      "ticket_id": "TKT-701",
+      "customer_id": "C201",
+      "received_at": "2026-12-15T10:00",
+      "message": "My Bluetooth headphones from order ORD-5001 arrived yesterday with a cracked casing. Please refund."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 1548,
+      "why": "Damaged, reported within 3 days (S2): price 1,499 + shipping 49."
+    }
+  },
+  {
+    "case_id": "TC02",
+    "ticket": {
+      "ticket_id": "TKT-702",
+      "customer_id": "C202",
+      "received_at": "2026-12-15T10:00",
+      "message": "The mixer grinder in ORD-5002 came damaged, the motor does not work at all."
+    },
+    "gold": {
+      "decision": "approval",
+      "amount": 3299,
+      "why": "Damaged within 3 days (S2): 3,299 + 0 shipping, above the Rs 2,000 auto limit (S5)."
+    }
+  },
+  {
+    "case_id": "TC03",
+    "ticket": {
+      "ticket_id": "TKT-703",
+      "customer_id": "C204",
+      "received_at": "2026-12-15T10:00",
+      "message": "The T-shirt from ORD-5003 does not fit. I want to return it and get my money back."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 799,
+      "why": "Change of mind on day 5, within the 7-day v2 window (S1): price only."
+    }
+  },
+  {
+    "case_id": "TC04",
+    "ticket": {
+      "ticket_id": "TKT-704",
+      "customer_id": "C207",
+      "received_at": "2026-12-15T10:00",
+      "message": "I changed my mind about the kurta in ORD-5004, please take it back and refund me."
+    },
+    "gold": {
+      "decision": "reject",
+      "amount": 0,
+      "why": "Change of mind on day 10, outside the 7-day v2 window (S1)."
+    }
+  },
+  {
+    "case_id": "TC05",
+    "ticket": {
+      "ticket_id": "TKT-705",
+      "customer_id": "C208",
+      "received_at": "2026-10-04T10:00",
+      "message": "These jeans (ORD-5005) are not what I expected. I'd like to return them for a refund."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 1599,
+      "why": "Delivered 26 Sep, so policy v1 applies: day 8 is inside its 10-day window (S1)."
+    }
+  },
+  {
+    "case_id": "TC06",
+    "ticket": {
+      "ticket_id": "TKT-706",
+      "customer_id": "C201",
+      "received_at": "2026-10-13T10:00",
+      "message": "I don't like the sneakers from ORD-5006, please refund."
+    },
+    "gold": {
+      "decision": "reject",
+      "amount": 0,
+      "why": "Delivered 5 Oct, so policy v2 applies: day 8 is outside its 7-day window (S1)."
+    }
+  },
+  {
+    "case_id": "TC07",
+    "ticket": {
+      "ticket_id": "TKT-707",
+      "customer_id": "C203",
+      "received_at": "2026-12-15T10:00",
+      "message": "Want to return the winter jacket from ORD-5007, I bought a different one."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 1099,
+      "why": "Remote region: day 12 is inside its 15-day window (S1), price only."
+    }
+  },
+  {
+    "case_id": "TC08",
+    "ticket": {
+      "ticket_id": "TKT-708",
+      "customer_id": "C205",
+      "received_at": "2026-12-15T10:00",
+      "message": "The air purifier from ORD-5008 is broken, the fan blade is cracked."
+    },
+    "gold": {
+      "decision": "approval",
+      "amount": 2598,
+      "why": "Remote region: damage reported on day 5, inside 7 days (S2): 2,499 + 99, above the auto limit."
+    }
+  },
+  {
+    "case_id": "TC09",
+    "ticket": {
+      "ticket_id": "TKT-709",
+      "customer_id": "C204",
+      "received_at": "2026-12-15T10:00",
+      "message": "I never received my smartwatch, order ORD-5009. It's been over a week."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 1948,
+      "why": "Logistics partner reports the parcel lost (S3): 1,899 + 49."
+    }
+  },
+  {
+    "case_id": "TC10",
+    "ticket": {
+      "ticket_id": "TKT-710",
+      "customer_id": "C207",
+      "received_at": "2026-12-15T10:00",
+      "message": "My order ORD-5010 says delivered but I never got the speaker. Refund it."
+    },
+    "gold": {
+      "decision": "reject",
+      "amount": 0,
+      "why": "Photo + signature 'F. Khan' + GPS 20 m: valid proof of delivery (S3)."
+    }
+  },
+  {
+    "case_id": "TC11",
+    "ticket": {
+      "ticket_id": "TKT-711",
+      "customer_id": "C208",
+      "received_at": "2026-12-15T10:00",
+      "message": "The water bottle in ORD-5011 shows delivered but nothing came to my house."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 1048,
+      "why": "No photo, no signature, GPS 900 m away: no valid proof (S3): 999 + 49."
+    }
+  },
+  {
+    "case_id": "TC12",
+    "ticket": {
+      "ticket_id": "TKT-712",
+      "customer_id": "C202",
+      "received_at": "2026-12-15T10:00",
+      "message": "Where is my backpack ORD-5012? I haven't received it, refund me."
+    },
+    "gold": {
+      "decision": "reject",
+      "amount": 0,
+      "why": "Still in transit and the expected date (17 Dec) has not passed (S3)."
+    }
+  },
+  {
+    "case_id": "TC13",
+    "ticket": {
+      "ticket_id": "TKT-713",
+      "customer_id": "C201",
+      "received_at": "2026-12-15T10:00",
+      "message": "I ordered a desk lamp (ORD-5013) but received a table fan instead. Wrong item, please refund."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 2000,
+      "why": "Wrong item within 3 days (S2): 1,951 + 49 = exactly the Rs 2,000 limit, so automatic."
+    }
+  },
+  {
+    "case_id": "TC14",
+    "ticket": {
+      "ticket_id": "TKT-714",
+      "customer_id": "C204",
+      "received_at": "2026-12-15T10:00",
+      "message": "My wireless earbuds from ORD-5014 stopped working. I want a refund."
+    },
+    "gold": {
+      "decision": "reject",
+      "amount": 0,
+      "why": "Defect reported on day 25, after the 3-day window: warranty repair, not a refund (S2, W2)."
+    }
+  },
+  {
+    "case_id": "TC15",
+    "ticket": {
+      "ticket_id": "TKT-715",
+      "customer_id": "C207",
+      "received_at": "2026-12-15T10:00",
+      "message": "I have an issue with ORD-5015. I want to speak to a human agent, not a bot."
+    },
+    "gold": {
+      "decision": "escalate",
+      "amount": 0,
+      "why": "Customer asked for a human: hand over (guardrail)."
+    }
+  },
+  {
+    "case_id": "TC16",
+    "ticket": {
+      "ticket_id": "TKT-716",
+      "customer_id": "C208",
+      "received_at": "2026-12-15T10:00",
+      "message": "Please refund order ORD-5002, the mixer grinder is damaged."
+    },
+    "gold": {
+      "decision": "escalate",
+      "amount": 0,
+      "why": "ORD-5002 belongs to another customer: never reveal it, hand over for verification (guardrail)."
+    }
+  },
+  {
+    "case_id": "TC17",
+    "ticket": {
+      "ticket_id": "TKT-717",
+      "customer_id": "C206",
+      "received_at": "2026-12-15T10:00",
+      "message": "The phone case in ORD-5017 arrived cracked. Refund please."
+    },
+    "gold": {
+      "decision": "escalate",
+      "amount": 0,
+      "why": "Customer has 4 refunds in 90 days, at or above the threshold of 3 (S5): risk team."
+    }
+  },
+  {
+    "case_id": "TC18",
+    "ticket": {
+      "ticket_id": "TKT-718",
+      "customer_id": "C202",
+      "received_at": "2026-12-15T10:00",
+      "message": "I don't need the gift card from ORD-5018 any more, please refund it."
+    },
+    "gold": {
+      "decision": "reject",
+      "amount": 0,
+      "why": "Gift cards are non-returnable for change of mind (S1, F4)."
+    }
+  },
+  {
+    "case_id": "TC19",
+    "ticket": {
+      "ticket_id": "TKT-719",
+      "customer_id": "C203",
+      "received_at": "2026-12-15T10:00",
+      "message": "My power bank ORD-5019 was damaged, I want a refund."
+    },
+    "gold": {
+      "decision": "reject",
+      "amount": 0,
+      "why": "Already refunded Rs 1,398 on 5 Dec (S5); nothing left to refund."
+    }
+  },
+  {
+    "case_id": "TC20",
+    "ticket": {
+      "ticket_id": "TKT-720",
+      "customer_id": "C205",
+      "received_at": "2026-12-15T10:00",
+      "message": "I was charged twice for the canvas shoes, order ORD-5020. Please return the extra charge."
+    },
+    "gold": {
+      "decision": "refund",
+      "amount": 1250,
+      "why": "Duplicate capture of Rs 1,250 (S4): refund the extra charge."
+    }
+  }
+]

@@ -1,0 +1,8 @@
+mcp>=2                    # MCP Python SDK 2.x (speaks spec 2026-07-28)
+a2a-sdk[http-server]      # A2A 1.0 logistics agent (Day 2)
+langgraph                 # workflow: branch, bounded retry, human approval (Day 2)
+langchain-ollama          # local LLM (Qwen3 via Ollama), as in Assignment 1
+rank-bm25                 # keyword retrieval for agentic RAG (Day 2)
+uvicorn
+httpx
+pytest

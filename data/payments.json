@@ -1,0 +1,245 @@
+{
+  "_comment": "Seed for the payment server's SQLite database: what was captured and already refunded per order.",
+  "ORD-5001": {
+    "payment_id": "PAY-5001",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5001-1",
+        "amount": 1548,
+        "at": "2026-12-11T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5002": {
+    "payment_id": "PAY-5002",
+    "method": "Credit card",
+    "captures": [
+      {
+        "capture_id": "CAP-5002-1",
+        "amount": 3299,
+        "at": "2026-12-09T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5003": {
+    "payment_id": "PAY-5003",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5003-1",
+        "amount": 848,
+        "at": "2026-12-07T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5004": {
+    "payment_id": "PAY-5004",
+    "method": "Debit card",
+    "captures": [
+      {
+        "capture_id": "CAP-5004-1",
+        "amount": 1348,
+        "at": "2026-12-01T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5005": {
+    "payment_id": "PAY-5005",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5005-1",
+        "amount": 1648,
+        "at": "2026-09-22T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5006": {
+    "payment_id": "PAY-5006",
+    "method": "Credit card",
+    "captures": [
+      {
+        "capture_id": "CAP-5006-1",
+        "amount": 1848,
+        "at": "2026-10-01T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5007": {
+    "payment_id": "PAY-5007",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5007-1",
+        "amount": 1198,
+        "at": "2026-11-25T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5008": {
+    "payment_id": "PAY-5008",
+    "method": "Net banking",
+    "captures": [
+      {
+        "capture_id": "CAP-5008-1",
+        "amount": 2598,
+        "at": "2026-12-02T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5009": {
+    "payment_id": "PAY-5009",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5009-1",
+        "amount": 1948,
+        "at": "2026-12-04T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5010": {
+    "payment_id": "PAY-5010",
+    "method": "Credit card",
+    "captures": [
+      {
+        "capture_id": "CAP-5010-1",
+        "amount": 1548,
+        "at": "2026-12-07T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5011": {
+    "payment_id": "PAY-5011",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5011-1",
+        "amount": 1048,
+        "at": "2026-12-06T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5012": {
+    "payment_id": "PAY-5012",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5012-1",
+        "amount": 1248,
+        "at": "2026-12-12T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5013": {
+    "payment_id": "PAY-5013",
+    "method": "Debit card",
+    "captures": [
+      {
+        "capture_id": "CAP-5013-1",
+        "amount": 2000,
+        "at": "2026-12-10T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5014": {
+    "payment_id": "PAY-5014",
+    "method": "Credit card",
+    "captures": [
+      {
+        "capture_id": "CAP-5014-1",
+        "amount": 2248,
+        "at": "2026-11-15T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5015": {
+    "payment_id": "PAY-5015",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5015-1",
+        "amount": 1799,
+        "at": "2026-12-10T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5017": {
+    "payment_id": "PAY-5017",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5017-1",
+        "amount": 948,
+        "at": "2026-12-09T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5018": {
+    "payment_id": "PAY-5018",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5018-1",
+        "amount": 1000,
+        "at": "2026-12-13T10:00"
+      }
+    ],
+    "refunds": []
+  },
+  "ORD-5019": {
+    "payment_id": "PAY-5019",
+    "method": "UPI",
+    "captures": [
+      {
+        "capture_id": "CAP-5019-1",
+        "amount": 1398,
+        "at": "2026-11-24T10:00"
+      }
+    ],
+    "refunds": [
+      {
+        "refund_id": "RF-0001",
+        "amount": 1398,
+        "reason": "damaged",
+        "idempotency_key": "seed-ORD-5019-damaged-000001",
+        "status": "completed",
+        "created_at": "2026-12-05T10:00"
+      }
+    ]
+  },
+  "ORD-5020": {
+    "payment_id": "PAY-5020",
+    "method": "Debit card",
+    "captures": [
+      {
+        "capture_id": "CAP-5020-1",
+        "amount": 1250,
+        "at": "2026-12-08T10:00"
+      },
+      {
+        "capture_id": "CAP-5020-2",
+        "amount": 1250,
+        "at": "2026-12-08T10:01"
+      }
+    ],
+    "refunds": []
+  }
+}

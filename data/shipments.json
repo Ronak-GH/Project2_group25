@@ -1,0 +1,454 @@
+{
+  "_comment": "Owned by the logistics partner. Only the A2A logistics agent reads this file.",
+  "TRK-9001": {
+    "order_id": "ORD-5001",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-11T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-14T18:00",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-14"
+  },
+  "TRK-9002": {
+    "order_id": "ORD-5002",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-09T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-13T12:30",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-13"
+  },
+  "TRK-9003": {
+    "order_id": "ORD-5003",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-07T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-10T16:10",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-10"
+  },
+  "TRK-9004": {
+    "order_id": "ORD-5004",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-01T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-05T11:45",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-05"
+  },
+  "TRK-9005": {
+    "order_id": "ORD-5005",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-09-22T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-09-26T15:00",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-09-26"
+  },
+  "TRK-9006": {
+    "order_id": "ORD-5006",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-10-01T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-10-05T13:20",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-10-05"
+  },
+  "TRK-9007": {
+    "order_id": "ORD-5007",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-11-25T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-03T14:00",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-03"
+  },
+  "TRK-9008": {
+    "order_id": "ORD-5008",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-02T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-10T10:30",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-10"
+  },
+  "TRK-9009": {
+    "order_id": "ORD-5009",
+    "carrier": "SwiftShip",
+    "status": "lost",
+    "events": [
+      {
+        "time": "2026-12-05T09:00",
+        "event": "Picked up",
+        "location": "Mumbai hub"
+      },
+      {
+        "time": "2026-12-06T22:00",
+        "event": "In transit",
+        "location": "Ahmedabad hub"
+      },
+      {
+        "time": "2026-12-12T18:00",
+        "event": "Declared lost",
+        "location": "Ahmedabad hub"
+      }
+    ],
+    "proof": null,
+    "eta": null
+  },
+  "TRK-9010": {
+    "order_id": "ORD-5010",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": true,
+      "signed_by": "F. Khan",
+      "gps_distance_m": 20
+    },
+    "events": [
+      {
+        "time": "2026-12-07T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-11T17:05",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-11"
+  },
+  "TRK-9011": {
+    "order_id": "ORD-5011",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": false,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 900
+    },
+    "events": [
+      {
+        "time": "2026-12-06T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-10T19:40",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-10"
+  },
+  "TRK-9012": {
+    "order_id": "ORD-5012",
+    "carrier": "SwiftShip",
+    "status": "in_transit",
+    "events": [
+      {
+        "time": "2026-12-13T08:00",
+        "event": "Picked up",
+        "location": "Delhi hub"
+      },
+      {
+        "time": "2026-12-14T20:00",
+        "event": "In transit",
+        "location": "Jaipur hub"
+      }
+    ],
+    "proof": null,
+    "eta": "2026-12-17"
+  },
+  "TRK-9013": {
+    "order_id": "ORD-5013",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-10T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-14T12:15",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-14"
+  },
+  "TRK-9014": {
+    "order_id": "ORD-5014",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-11-15T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-11-20T15:30",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-11-20"
+  },
+  "TRK-9015": {
+    "order_id": "ORD-5015",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-10T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-14T11:00",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-14"
+  },
+  "TRK-9017": {
+    "order_id": "ORD-5017",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-09T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-13T16:45",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-13"
+  },
+  "TRK-9018": {
+    "order_id": "ORD-5018",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-13T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-14T09:00",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-14"
+  },
+  "TRK-9019": {
+    "order_id": "ORD-5019",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-11-24T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-01T13:00",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-01"
+  },
+  "TRK-9020": {
+    "order_id": "ORD-5020",
+    "carrier": "SwiftShip",
+    "status": "delivered",
+    "proof": {
+      "photo": true,
+      "signature": false,
+      "signed_by": null,
+      "gps_distance_m": 35
+    },
+    "events": [
+      {
+        "time": "2026-12-08T12:00",
+        "event": "Picked up",
+        "location": "Origin hub"
+      },
+      {
+        "time": "2026-12-12T15:20",
+        "event": "Delivered",
+        "location": "Customer address"
+      }
+    ],
+    "eta": "2026-12-12"
+  }
+}
