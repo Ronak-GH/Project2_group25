@@ -5,7 +5,7 @@ A system that decides customer refund requests consistently and explains each de
 **understand complaint → fetch order → retrieve policy → decide → refund, reject or escalate → reply**
 
 > 🚧 Built over three days. **Day 1 (done):** data, knowledge base, 20 gold test cases, both MCP servers, must-pass idempotency tests.
-> Day 2: agentic RAG, A2A logistics agent, LangGraph workflow. Day 3: guardrails, audit log, evaluation, docs.
+> **Day 2:** agentic RAG (done), A2A logistics agent, LangGraph workflow. **Day 3:** guardrails, audit log, evaluation, docs.
 
 ## Setup (Windows)
 
@@ -20,7 +20,8 @@ ollama pull qwen3:4b
 
 ```powershell
 python demo_mcp.py          # both MCP servers: tools, ownership check, a refund sent twice
-pytest -q                   # 9 tests, including the must-pass "no second refund" suite
+python demo_rag.py          # agentic RAG: route, filter by region/date, search, grade, rewrite, cite
+pytest -q                   # 17 tests, including the must-pass "no second refund" suite
 ```
 
 ## Layout
@@ -35,7 +36,8 @@ pytest -q                   # 9 tests, including the must-pass "no second refund
 | `servers/order_server.py` | MCP server, **read-only**: `get_customer`, `get_order`, `list_customer_orders` |
 | `servers/payment_server.py` | MCP server: `get_payment` (read), `create_refund` (**write, safe to retry**) |
 | `agent/mcp_tools.py` | How the agent connects to both servers over stdio |
-| `tests/` | Idempotency (must-pass) and order-server tests |
+| `agent/rag.py` | **Agentic RAG**: route → filter (region + date) → BM25 search → grade → rewrite (max 2) → cite or "I don't know" |
+| `tests/` | Idempotency (must-pass), order-server and RAG tests |
 
 ## Must-pass: a repeated request never creates a second refund
 
@@ -51,3 +53,14 @@ Same domain and stack (Ollama + Qwen3 + LangChain, pytest, scenarios with gold a
 read-only tools from Assignment 1 (`get_order_status`, `get_refund_status`, `get_delivery_events`,
 `search_return_policy`) become the Order MCP server, the payment server, the A2A logistics agent and
 the RAG retriever here.
+
+## Agentic RAG: why it is more than search
+
+| Step | What it does | Why |
+|---|---|---|
+| Route | complaint type → sources (policy / warranty / FAQ) | search only the right shelf |
+| Filter | keep the policy for the customer's **region** in force on the **delivery date** | v1 and v2 differ by one number; similarity search can't tell them apart |
+| Search | BM25 over policy sections | fast, explainable, no extra model on 8 GB RAM |
+| Grade | score ≥ threshold **and** the section covers the complaint's key terms | rejects lookalike hits (e.g. the gift-card FAQ for a jeans return) |
+| Rewrite | add domain terms, then the canonical query; **max 2** | a bounded loop, not endless retries |
+| Cite / "I don't know" | returns `POL-STD-V2 §S1` etc. plus the policy's own parameters; nothing passes → `found: false` | the decision uses only retrieved policy; no invented rules |
