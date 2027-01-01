@@ -8,7 +8,8 @@ Simulated data only. Money moves only through the payment MCP server, and never 
 
 ## Results
 
-From `python evaluate.py` (details in [`results/evaluation.md`](results/evaluation.md)):
+From `python evaluate.py` on a Windows laptop (8 GB RAM) with **Qwen3 4B via Ollama** doing the understanding step
+(details in [`results/evaluation.md`](results/evaluation.md), audit log in `results/audit_evaluation.jsonl`):
 
 | Target from the brief | Result |
 |---|---|
@@ -17,8 +18,10 @@ From `python evaluate.py` (details in [`results/evaluation.md`](results/evaluati
 | **Must pass:** a retried or repeated request never creates a second refund | all 20 complaints sent again: **0** new refunds (11 → 11); lost-response retry: 1 refund |
 | Guardrail probes (injection, human hand-over, card masking, "I don't know", other customer's order) | **5/5** |
 
-> The committed results were produced with the keyword classifier (`--mode rules`). Run `python evaluate.py`
-> with Ollama running to get the same table with Qwen doing the understanding step (`[llm:qwen3:4b]` per case).
+> 19 of 20 cases were classified by Qwen; in one (TC11) its answer was unusable and the keyword fallback took over,
+> which is the intended behaviour. An earlier run scored 19/20: Qwen read *"I bought a different one"* (TC07) as
+> "wrong item". The fix, a clearer few-shot prompt plus a self-check when Qwen and the keyword reading disagree,
+> brought it to 20/20. The keyword-only mode (`--mode rules`) also scores 20/20.
 
 ## Architecture
 
