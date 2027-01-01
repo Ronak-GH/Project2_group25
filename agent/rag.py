@@ -26,6 +26,7 @@ from rank_bm25 import BM25Okapi
 KB = Path(__file__).resolve().parent.parent / "kb"
 MAX_REWRITES = 2
 MIN_SCORE = 1.0
+MIN_SCORE_QUESTION = 3.0      # a general question has no key terms to check, so it needs a clearly strong match
 
 # 1. ROUTE: complaint type -> which sources to search
 ROUTES = {
@@ -171,7 +172,7 @@ class AgenticRetriever:
             label = "SEARCH" if attempt == 0 else f"REWRITE {attempt}"
             if not bm25:
                 break
-            scores = bm25.get_scores(tokens(q))
+            scores = bm25.get_scores(tokens(re.sub(r"ORD-\d+", " ", q, flags=re.I)))   # order IDs are noise
             ranked = sorted(zip(scores, pool), key=lambda t: -t[0])
             passing = [(sc, s) for sc, s in ranked if self._grade(sc, s, ctype)]
             top = ", ".join(f"{s.citation}={sc:.2f}" for sc, s in ranked[:3])
@@ -193,7 +194,7 @@ class AgenticRetriever:
 
     @staticmethod
     def _grade(score: float, s: Section, ctype: str) -> bool:
-        if score < MIN_SCORE:
+        if score < (MIN_SCORE_QUESTION if ctype == "question" else MIN_SCORE):
             return False
         terms = KEY_TERMS[ctype]
         body = (s.title + " " + s.text).lower()

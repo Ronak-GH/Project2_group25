@@ -1,0 +1,38 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	guard_input(guard_input)
+	understand(understand)
+	fetch_order(fetch_order)
+	check_delivery(check_delivery)
+	retrieve_policy(retrieve_policy)
+	decide(decide)
+	human_approval(human_approval)
+	refund(refund)
+	reply(reply)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> guard_input;
+	check_delivery --> retrieve_policy;
+	decide -.-> human_approval;
+	decide -.-> refund;
+	decide -.-> reply;
+	fetch_order -.-> check_delivery;
+	fetch_order -.-> reply;
+	fetch_order -.-> retrieve_policy;
+	guard_input -.-> reply;
+	guard_input -.-> understand;
+	human_approval -.-> refund;
+	human_approval -.-> reply;
+	refund -.-> reply;
+	retrieve_policy -.-> decide;
+	retrieve_policy -.-> reply;
+	understand --> fetch_order;
+	reply --> __end__;
+	refund -.-> refund;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
