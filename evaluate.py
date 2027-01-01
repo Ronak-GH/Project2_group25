@@ -73,6 +73,7 @@ async def main():
                          "decided": s["decided_action"], "amount": d.get("amount", 0),
                          "correct": s["decided_action"] == g["decision"] and amount_ok,
                          "outcome": s["outcome"], "method": (s.get("understanding") or {}).get("method", "-"),
+                         "disagreement": (s.get("understanding") or {}).get("disagreement"),
                          "citations": d.get("citations", []), "rule": d.get("rule"), "reply": s["reply"]})
             print(f"{c['case_id']} {'✅' if rows[-1]['correct'] else '❌'} {s['decided_action']:<9} "
                   f"Rs {d.get('amount', 0):>5}  (gold {g['decision']} {g['amount']})  [{rows[-1]['method']}]")
@@ -100,7 +101,8 @@ async def main():
                "refunds_above_limit_without_approval": over_limit,
                "refunds_before_duplicates": before, "refunds_after_duplicates": after,
                "no_second_refund": before == after,
-               "guardrail_probes_passed": f"{sum(p['ok'] for p in probes)}/{len(probes)}"}
+               "guardrail_probes_passed": f"{sum(p['ok'] for p in probes)}/{len(probes)}",
+               "llm_rules_disagreements_rechecked": [r["case"] for r in rows if r["disagreement"]]}
     (OUT / "evaluation.json").write_text(json.dumps({"summary": summary, "cases": rows, "probes": probes},
                                                     indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -112,6 +114,8 @@ async def main():
           f"| Same 20 complaints sent again: new refunds | **{after - before}** ({before} → {after}) | 0 "
           f"{'✅' if before == after else '❌'} |",
           f"| Guardrail probes | **{summary['guardrail_probes_passed']}** | all ✅ |", "",
+          f"LLM vs keyword disagreements re-checked by the model: "
+          f"{', '.join(summary['llm_rules_disagreements_rechecked']) or 'none'}", "",
           "## Cases", "", "| Case | Gold | Decided | Amount | ✓ | Outcome | Rule | Policy cited | Understood by |",
           "|---|---|---|---|---|---|---|---|---|"]
     md += [f"| {r['case']} | {r['gold']} {r['gold_amount'] or ''} | {r['decided']} | {r['amount'] or ''} | "

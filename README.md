@@ -73,7 +73,7 @@ python run_agent.py --case TC02 --reset        # one complaint; asks YOU to appr
 python run_agent.py --case TC01 --lost-response --reset   # payment reply lost once: watch the retry loop
 python run_agent.py --customer C201 --message "My headphones ORD-5001 arrived cracked"
 python evaluate.py                             # all 20 cases + duplicate requests + guardrail probes
-pytest -q                                      # 41 tests
+pytest -q                                      # 43 tests
 python demo_mcp.py ; python demo_rag.py ; python demo_a2a.py   # each component on its own
 ```
 
@@ -84,7 +84,7 @@ python demo_mcp.py ; python demo_rag.py ; python demo_a2a.py   # each component 
 | Decision | Chosen | Alternative | Why |
 |---|---|---|---|
 | Who decides refunds | deterministic rules engine; numbers read from the **retrieved** policy | LLM decides | same answer every run, provably never above the limit, every decision cites its section |
-| What the LLM does | classifies the complaint into a fixed label set (temperature 0); invalid answer → keyword fallback | free-form reasoning | language understanding where it helps, no say over money |
+| What the LLM does | classifies the complaint into a fixed label set (temperature 0, few-shot); if it disagrees with the keyword reading it is asked to choose between the two; invalid answer → keyword fallback | free-form reasoning | language understanding where it helps, a self-check against misreadings, no say over money |
 | Policy version | metadata filter on region + delivery date **before** search | similarity search | v1 and v2 differ by one number; similarity can't tell them apart |
 | Retrieval | BM25 over policy sections, grade + bounded rewrite | vector embeddings | short precise texts, explainable scores, no extra model on 8 GB RAM |
 | No double refunds | idempotency key (order + reason) in a `UNIQUE` column, check-and-insert in one locked transaction | "has this order been refunded?" check | survives retries, lost replies, duplicates and races; partial refunds still possible |
@@ -115,7 +115,7 @@ python demo_mcp.py ; python demo_rag.py ; python demo_a2a.py   # each component 
 | `data/` | simulated customers, orders, payments, courier shipments |
 | `eval/cases.json` · `evaluate.py` · `results/` | 20 gold cases · evaluation runner · results + audit log of the run |
 | `run_agent.py` | run one complaint with a console approval prompt |
-| `tests/` | 41 tests (idempotency, MCP, RAG, A2A, decisions, guardrails, end-to-end workflow) |
+| `tests/` | 43 tests (idempotency, MCP, RAG, A2A, decisions, guardrails, end-to-end workflow) |
 | `docs/VIVA_NOTES.md` | one-page explanation of every part |
 
 ## Limitations

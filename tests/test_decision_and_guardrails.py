@@ -114,3 +114,21 @@ def test_llm_falls_back_to_rules(monkeypatch):
     assert r["complaint_type"] == "damaged" and r["method"].startswith("rules") and r["order_id"] == "ORD-5001"
     monkeypatch.setattr(U, "classify_llm", lambda m: "damaged")
     assert understand("arrived cracked ORD-5001", mode="auto")["method"].startswith("llm")
+
+
+def test_disagreement_triggers_recheck(monkeypatch):
+    import agent.understand as U
+    msg = "Want to return the winter jacket from ORD-5007, I bought a different one."
+    monkeypatch.setattr(U, "ollama_available", lambda: True)
+    monkeypatch.setattr(U, "classify_llm", lambda m: "wrong_item")              # the TC07 misreading
+    monkeypatch.setattr(U, "recheck_llm", lambda m, a, b: "change_of_mind")     # second opinion
+    r = understand(msg, mode="auto")
+    assert r["complaint_type"] == "change_of_mind" and r["disagreement"]["llm_first"] == "wrong_item"
+    monkeypatch.setattr(U, "recheck_llm", lambda m, a, b: None)                 # no usable second answer
+    assert understand(msg, mode="auto")["complaint_type"] == "change_of_mind"    # rules reading wins
+
+
+def test_prompts_render():
+    import agent.understand as U
+    assert '"complaint_type"' in U.PROMPT.format(labels=U.LABELS, message="x")
+    assert '"damaged" or "question"' in U.RECHECK.format(labels=U.LABELS, message="x", a="damaged", b="question")

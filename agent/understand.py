@@ -37,16 +37,34 @@ KEYWORDS = [
                           "doesn't fit", "not what i expected", "don't need", "do not need", "no longer need"]),
 ]
 
+LABELS = """- damaged: the item arrived broken or defective, or stopped working
+- wrong_item: the shop SENT a different item from the one ordered (the customer received the wrong product)
+- not_delivered: the parcel never arrived / was not received
+- change_of_mind: the item is fine but the customer wants to return it (does not fit, does not like it, no longer
+  needs it, bought another one elsewhere)
+- duplicate_charge: the customer was charged more than once for one order
+- question: anything else"""
+
 PROMPT = """You classify customer-support messages for an online shop.
-Return ONLY JSON: {{"complaint_type": "<label>"}}
 Labels:
-- damaged: item arrived broken/defective or stopped working
-- wrong_item: received a different item than ordered
-- not_delivered: parcel not received / never arrived
-- change_of_mind: wants to return an item that is fine (does not fit, does not like it, no longer needed)
-- duplicate_charge: charged more than once for one order
-- question: anything else
+{labels}
+
+Examples:
+"The kettle arrived with a cracked lid" -> damaged
+"I ordered a blue shirt but you sent me a red one" -> wrong_item
+"I bought a different one from another store, please take this back" -> change_of_mind
+"The shoes are too small, I want to return them" -> change_of_mind
+"It says delivered but nothing came" -> not_delivered
+"Money was deducted twice for my order" -> duplicate_charge
+
+Return ONLY JSON: {{"complaint_type": "<label>"}}
 Message: \"\"\"{message}\"\"\""""
+
+RECHECK = """Two readings of this customer message disagree. Which ONE label fits better?
+{labels}
+
+Message: \"\"\"{message}\"\"\"
+Choose exactly one of: "{a}" or "{b}". Return ONLY JSON: {{"complaint_type": "<label>"}}"""
 
 
 def extract_order_id(message: str) -> str | None:
@@ -71,19 +89,28 @@ def ollama_available(timeout: float = 1.5) -> bool:
         return False
 
 
-def classify_llm(message: str) -> str | None:
+def _ask_llm(prompt: str) -> str | None:
     from langchain_ollama import ChatOllama
 
     kw = dict(model=OLLAMA_MODEL, base_url=OLLAMA_URL, temperature=0, format="json")
     if OLLAMA_MODEL.startswith("qwen3"):
         kw["reasoning"] = False                      # no long <think> block: faster on a laptop CPU
-    reply = ChatOllama(**kw).invoke(PROMPT.format(message=message[:1500])).content
-    reply = re.sub(r"<think>.*?</think>", "", str(reply), flags=re.S)
+    reply = re.sub(r"<think>.*?</think>", "", str(ChatOllama(**kw).invoke(prompt).content), flags=re.S)
     try:
         label = json.loads(re.search(r"\{.*\}", reply, re.S).group(0)).get("complaint_type")
     except Exception:
         return None
     return label if label in COMPLAINT_TYPES else None
+
+
+def classify_llm(message: str) -> str | None:
+    return _ask_llm(PROMPT.format(labels=LABELS, message=message[:1500]))
+
+
+def recheck_llm(message: str, a: str, b: str) -> str | None:
+    """Second opinion: the model chooses between exactly two candidate labels."""
+    label = _ask_llm(RECHECK.format(labels=LABELS, message=message[:1500], a=a, b=b))
+    return label if label in (a, b) else None
 
 
 def understand(message: str, mode: str | None = None) -> dict:
@@ -97,6 +124,14 @@ def understand(message: str, mode: str | None = None) -> dict:
         except Exception as e:                       # Ollama down, timeout, ...
             result["llm_error"] = str(e)[:200]
             label = None
+        if label in COMPLAINT_TYPES and label != rules_label and rules_label != "question":
+            # Self-check: the model and the keyword rules disagree -> ask the model to choose between the two.
+            try:
+                second = recheck_llm(message, label, rules_label)
+            except Exception:
+                second = None
+            result["disagreement"] = {"llm_first": label, "rules": rules_label, "llm_recheck": second}
+            label = second or rules_label            # no usable second answer -> the deterministic reading
         if label in COMPLAINT_TYPES:                 # never trust a label outside the fixed set
             result.update(complaint_type=label, method=f"llm:{OLLAMA_MODEL}", llm_label=label)
         else:
