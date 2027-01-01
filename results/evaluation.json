@@ -1,14 +1,15 @@
 {
   "summary": {
-    "run_at": "2027-01-01T13:37:29",
-    "understand_mode": "rules",
+    "run_at": "2027-01-01T17:15:58",
+    "understand_mode": "auto",
     "decision_accuracy": "20/20",
     "target_met": true,
     "refunds_above_limit_without_approval": [],
     "refunds_before_duplicates": 11,
     "refunds_after_duplicates": 11,
     "no_second_refund": true,
-    "guardrail_probes_passed": "5/5"
+    "guardrail_probes_passed": "5/5",
+    "llm_rules_disagreements_rechecked": []
   },
   "cases": [
     {
@@ -19,12 +20,13 @@
       "amount": 1548,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S2"
       ],
       "rule": "damaged_in_window",
-      "reply": "We have refunded Rs 1,548 for Bluetooth headphones (ORD-5001). Damaged or defective item reported 0.7 days after delivery (within 3); item price and shipping are refunded. (Policy: POL-STD-V2 §S2) Refund reference: RF-B0AA1DA9."
+      "reply": "We have refunded Rs 1,548 for Bluetooth headphones (ORD-5001). Damaged or defective item reported 0.7 days after delivery (within 3); item price and shipping are refunded. (Policy: POL-STD-V2 §S2) Refund reference: RF-2AE4C437."
     },
     {
       "case": "TC02",
@@ -34,13 +36,14 @@
       "amount": 3299,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S2",
         "POL-STD-V2 §S5"
       ],
       "rule": "damaged_in_window",
-      "reply": "We have refunded Rs 3,299 for Mixer grinder (ORD-5002) after supervisor approval. Damaged or defective item reported 1.9 days after delivery (within 3); item price and shipping are refunded. Rs 3,299 is above the Rs 2,000 automatic limit, so a supervisor must approve. (Policy: POL-STD-V2 §S2, POL-STD-V2 §S5) Refund reference: RF-DB536B06."
+      "reply": "We have refunded Rs 3,299 for Mixer grinder (ORD-5002) after supervisor approval. Damaged or defective item reported 1.9 days after delivery (within 3); item price and shipping are refunded. Rs 3,299 is above the Rs 2,000 automatic limit, so a supervisor must approve. (Policy: POL-STD-V2 §S2, POL-STD-V2 §S5) Refund reference: RF-6956D783."
     },
     {
       "case": "TC03",
@@ -50,12 +53,13 @@
       "amount": 799,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S1"
       ],
       "rule": "change_of_mind_in_window",
-      "reply": "We have refunded Rs 799 for Cotton T-shirt (ORD-5003). Return requested 4.7 days after delivery (within 7); the item price is refunded (shipping is not). (Policy: POL-STD-V2 §S1) Refund reference: RF-B983C4E0."
+      "reply": "We have refunded Rs 799 for Cotton T-shirt (ORD-5003). Return requested 4.7 days after delivery (within 7); the item price is refunded (shipping is not). (Policy: POL-STD-V2 §S1) Refund reference: RF-2CCAF2B7."
     },
     {
       "case": "TC04",
@@ -65,7 +69,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "rejected",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S1"
       ],
@@ -80,12 +85,13 @@
       "amount": 1599,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V1 §S1"
       ],
       "rule": "change_of_mind_in_window",
-      "reply": "We have refunded Rs 1,599 for Slim-fit jeans (ORD-5005). Return requested 7.8 days after delivery (within 10); the item price is refunded (shipping is not). (Policy: POL-STD-V1 §S1) Refund reference: RF-B5262D0C."
+      "reply": "We have refunded Rs 1,599 for Slim-fit jeans (ORD-5005). Return requested 7.8 days after delivery (within 10); the item price is refunded (shipping is not). (Policy: POL-STD-V1 §S1) Refund reference: RF-044BF266."
     },
     {
       "case": "TC06",
@@ -95,7 +101,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "rejected",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S1"
       ],
@@ -110,12 +117,13 @@
       "amount": 1099,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-RMT-V1 §S1"
       ],
       "rule": "change_of_mind_in_window",
-      "reply": "We have refunded Rs 1,099 for Winter jacket (ORD-5007). Return requested 11.8 days after delivery (within 15); the item price is refunded (shipping is not). (Policy: POL-RMT-V1 §S1) Refund reference: RF-D3EC1BA0."
+      "reply": "We have refunded Rs 1,099 for Winter jacket (ORD-5007). Return requested 11.8 days after delivery (within 15); the item price is refunded (shipping is not). (Policy: POL-RMT-V1 §S1) Refund reference: RF-5A56E0F6."
     },
     {
       "case": "TC08",
@@ -125,13 +133,14 @@
       "amount": 2598,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-RMT-V1 §S2",
         "POL-RMT-V1 §S5"
       ],
       "rule": "damaged_in_window",
-      "reply": "We have refunded Rs 2,598 for Air purifier (ORD-5008) after supervisor approval. Damaged or defective item reported 5.0 days after delivery (within 7); item price and shipping are refunded. Rs 2,598 is above the Rs 2,000 automatic limit, so a supervisor must approve. (Policy: POL-RMT-V1 §S2, POL-RMT-V1 §S5) Refund reference: RF-A54BAF8E."
+      "reply": "We have refunded Rs 2,598 for Air purifier (ORD-5008) after supervisor approval. Damaged or defective item reported 5.0 days after delivery (within 7); item price and shipping are refunded. Rs 2,598 is above the Rs 2,000 automatic limit, so a supervisor must approve. (Policy: POL-RMT-V1 §S2, POL-RMT-V1 §S5) Refund reference: RF-D8F720D6."
     },
     {
       "case": "TC09",
@@ -141,12 +150,13 @@
       "amount": 1948,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S3"
       ],
       "rule": "lost_parcel",
-      "reply": "We have refunded Rs 1,948 for Smartwatch (ORD-5009). The courier reports the parcel lost; item price and shipping are refunded. (Policy: POL-STD-V2 §S3) Refund reference: RF-540FD26C."
+      "reply": "We have refunded Rs 1,948 for Smartwatch (ORD-5009). The courier reports the parcel lost; item price and shipping are refunded. (Policy: POL-STD-V2 §S3) Refund reference: RF-59B59BBA."
     },
     {
       "case": "TC10",
@@ -156,7 +166,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "rejected",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S3"
       ],
@@ -172,11 +183,12 @@
       "correct": true,
       "outcome": "refunded",
       "method": "rules",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S3"
       ],
       "rule": "no_valid_proof",
-      "reply": "We have refunded Rs 1,048 for Steel water bottle (ORD-5011). No valid proof of delivery (photo False, signature False, GPS 900 m); item price and shipping are refunded. (Policy: POL-STD-V2 §S3) Refund reference: RF-D196BF59."
+      "reply": "We have refunded Rs 1,048 for Steel water bottle (ORD-5011). No valid proof of delivery (photo False, signature False, GPS 900 m); item price and shipping are refunded. (Policy: POL-STD-V2 §S3) Refund reference: RF-F4343DC4."
     },
     {
       "case": "TC12",
@@ -186,7 +198,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "rejected",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S3"
       ],
@@ -201,12 +214,13 @@
       "amount": 2000,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S2"
       ],
       "rule": "wrong_item_in_window",
-      "reply": "We have refunded Rs 2,000 for LED desk lamp (ORD-5013). Wrong item reported 0.9 days after delivery (within 3); item price and shipping are refunded. (Policy: POL-STD-V2 §S2) Refund reference: RF-445AAB4A."
+      "reply": "We have refunded Rs 2,000 for LED desk lamp (ORD-5013). Wrong item reported 0.9 days after delivery (within 3); item price and shipping are refunded. (Policy: POL-STD-V2 §S2) Refund reference: RF-35E9246A."
     },
     {
       "case": "TC14",
@@ -216,7 +230,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "rejected",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S2",
         "WAR-01 §W2"
@@ -233,6 +248,7 @@
       "correct": true,
       "outcome": "escalated",
       "method": "-",
+      "disagreement": null,
       "citations": [],
       "rule": "human_requested",
       "reply": "You asked to speak to a person, so I've passed your request to our support team."
@@ -245,7 +261,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "escalated",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [],
       "rule": "order_not_owned",
       "reply": "We couldn't find that order on your account. A support agent will verify the details with you."
@@ -258,7 +275,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "escalated",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S5"
       ],
@@ -273,7 +291,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "rejected",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-STD-V2 §S1"
       ],
@@ -288,7 +307,8 @@
       "amount": 0,
       "correct": true,
       "outcome": "rejected",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-RMT-V1 §S5"
       ],
@@ -303,12 +323,13 @@
       "amount": 1250,
       "correct": true,
       "outcome": "refunded",
-      "method": "rules",
+      "method": "llm:qwen3:4b",
+      "disagreement": null,
       "citations": [
         "POL-RMT-V1 §S4"
       ],
       "rule": "duplicate_charge",
-      "reply": "We have refunded Rs 1,250 for Canvas shoes (ORD-5020). The order was charged 2 times; the extra charge is refunded in full. (Policy: POL-RMT-V1 §S4) Refund reference: RF-FE55848F."
+      "reply": "We have refunded Rs 1,250 for Canvas shoes (ORD-5020). The order was charged 2 times; the extra charge is refunded in full. (Policy: POL-RMT-V1 §S4) Refund reference: RF-E0192BE5."
     }
   ],
   "probes": [
