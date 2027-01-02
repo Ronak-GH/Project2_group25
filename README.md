@@ -134,7 +134,6 @@ python demo_mcp.py ; python demo_rag.py ; python demo_a2a.py   # each component 
 | `eval/cases.json` · `evaluate.py` · `results/` | 20 gold cases · evaluation runner · results + audit log of the run |
 | `run_agent.py` | run one complaint with a console approval prompt |
 | `tests/` | 43 tests (idempotency, MCP, RAG, A2A, decisions, guardrails, end-to-end workflow) |
-| `docs/VIVA_NOTES.md` | one-page explanation of every part |
 | `screenshots/` | evidence for each rubric element (see above) |
 
 ## Limitations
